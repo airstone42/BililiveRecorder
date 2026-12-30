@@ -279,6 +279,22 @@
             }
           }
         },
+        "EnableDanmakuConnection": {
+          "description": "连接弹幕服务器以接收开播、下播和弹幕消息\n默认: true",
+          "markdownDescription": "连接弹幕服务器以接收开播、下播和弹幕消息  \n默认: `true `\n\n",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "HasValue": {
+              "type": "boolean",
+              "default": true
+            },
+            "Value": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
         "DanmakuTransport": {
           "description": "使用的弹幕服务器传输协议\n默认: DanmakuTransportMode.Wss",
           "markdownDescription": "使用的弹幕服务器传输协议  \n默认: `DanmakuTransportMode.Wss `\n\n",
@@ -359,7 +375,7 @@
         },
         "NetworkTransportBindAddress": {
           "description": "绑定的网络接口或IP地址\n默认: ",
-          "markdownDescription": "绑定的网络接口或IP地址  \n默认: ``\n\n",
+          "markdownDescription": "绑定的网络接口或IP地址  \n默认: ` `\n\n",
           "type": "object",
           "additionalProperties": false,
           "properties": {

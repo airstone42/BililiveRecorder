@@ -49,12 +49,18 @@ namespace BililiveRecorder.Core.Api.Danmaku
             this.timer.Elapsed += this.SendPingMessageTimerCallback;
         }
 
-        public async Task DisconnectAsync()
+        public Task DisconnectAsync() => this.DisconnectAsync(null);
+
+        private async Task DisconnectAsync(IDanmakuTransport? expectedTransport)
         {
             await this.semaphoreSlim.WaitAsync().ConfigureAwait(false);
             try
             {
-                this.danmakuTransport?.Dispose();
+                // 旧连接的读取任务可能在重新连接后才退出。
+                if (this.danmakuTransport is null || (expectedTransport != null && this.danmakuTransport != expectedTransport))
+                    return;
+
+                this.danmakuTransport.Dispose();
                 this.danmakuTransport = null;
 
                 this.timer.Stop();
@@ -127,7 +133,7 @@ namespace BililiveRecorder.Core.Api.Danmaku
 
                     try
                     {
-                        await this.DisconnectAsync().ConfigureAwait(false);
+                        await this.DisconnectAsync(transport).ConfigureAwait(false);
                     }
                     catch (Exception) { }
                 }, CancellationToken.None);

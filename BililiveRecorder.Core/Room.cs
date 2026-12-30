@@ -404,7 +404,7 @@ namespace BililiveRecorder.Core
         private void StartDamakuConnection(bool delay = true) =>
             _ = Task.Run(async () =>
             {
-                if (this.disposedValue)
+                if (this.disposedValue || !this.RoomConfig.EnableDanmakuConnection)
                     return;
                 try
                 {
@@ -432,6 +432,10 @@ namespace BililiveRecorder.Core
                         this.logger.Debug("暂无房间信息，不连接弹幕服务器");
                         return;
                     }
+
+                    // 等待重试或获取房间信息期间，用户可能已关闭弹幕连接。
+                    if (!this.RoomConfig.EnableDanmakuConnection)
+                        return;
 
                     await this.danmakuClient.ConnectAsync(this.RoomConfig.RoomId, this.RoomConfig.DanmakuTransport, this.RoomConfig.NetworkTransportBindAddress, this.RoomConfig.NetworkTransportAllowedAddressFamily, this.ct).ConfigureAwait(false);
                 }
@@ -660,6 +664,12 @@ namespace BililiveRecorder.Core
 
         private void DanmakuClient_StatusChanged(object? sender, Api.Danmaku.StatusChangedEventArgs e)
         {
+            if (e.Connected && !this.RoomConfig.EnableDanmakuConnection)
+            {
+                _ = this.danmakuClient.DisconnectAsync();
+                return;
+            }
+
             this.DanmakuConnected = e.Connected;
             if (e.Connected)
             {
@@ -737,6 +747,12 @@ namespace BililiveRecorder.Core
                     break;
                 case nameof(this.RoomConfig.TimingCheckInterval):
                     this.timer.Interval = this.RoomConfig.TimingCheckInterval * 1000d;
+                    break;
+                case nameof(this.RoomConfig.EnableDanmakuConnection):
+                    if (this.RoomConfig.EnableDanmakuConnection)
+                        this.StartDamakuConnection(delay: false);
+                    else if (this.danmakuClient.Connected)
+                        _ = this.danmakuClient.DisconnectAsync();
                     break;
                 case nameof(this.RoomConfig.AutoRecord):
                     if (this.RoomConfig.AutoRecord)

@@ -222,6 +222,11 @@ namespace BililiveRecorder.Core.Config.V3
         public uint RecordDanmakuFlushInterval => this.GetPropertyValue<uint>();
 
         /// <summary>
+        /// 连接弹幕服务器以接收开播、下播和弹幕消息
+        /// </summary>
+        public bool EnableDanmakuConnection => this.GetPropertyValue<bool>();
+
+        /// <summary>
         /// 使用的弹幕服务器传输协议
         /// </summary>
         public DanmakuTransportMode DanmakuTransport => this.GetPropertyValue<DanmakuTransportMode>();
@@ -497,6 +502,14 @@ namespace BililiveRecorder.Core.Config.V3
         public Optional<uint> OptionalRecordDanmakuFlushInterval { get => this.GetPropertyValueOptional<uint>(nameof(this.RecordDanmakuFlushInterval)); set => this.SetPropertyValueOptional(value, nameof(this.RecordDanmakuFlushInterval)); }
 
         /// <summary>
+        /// 连接弹幕服务器以接收开播、下播和弹幕消息
+        /// </summary>
+        public bool EnableDanmakuConnection { get => this.GetPropertyValue<bool>(); set => this.SetPropertyValue(value); }
+        public bool HasEnableDanmakuConnection { get => this.GetPropertyHasValue(nameof(this.EnableDanmakuConnection)); set => this.SetPropertyHasValue<bool>(value, nameof(this.EnableDanmakuConnection)); }
+        [JsonProperty(nameof(EnableDanmakuConnection)), EditorBrowsable(EditorBrowsableState.Never)]
+        public Optional<bool> OptionalEnableDanmakuConnection { get => this.GetPropertyValueOptional<bool>(nameof(this.EnableDanmakuConnection)); set => this.SetPropertyValueOptional(value, nameof(this.EnableDanmakuConnection)); }
+
+        /// <summary>
         /// 使用的弹幕服务器传输协议
         /// </summary>
         public DanmakuTransportMode DanmakuTransport { get => this.GetPropertyValue<DanmakuTransportMode>(); set => this.SetPropertyValue(value); }
@@ -610,6 +623,8 @@ namespace BililiveRecorder.Core.Config.V3
         public uint TimingWatchdogTimeout => 10000;
 
         public uint RecordDanmakuFlushInterval => 20;
+
+        public bool EnableDanmakuConnection => true;
 
         public DanmakuTransportMode DanmakuTransport => DanmakuTransportMode.Wss;
 

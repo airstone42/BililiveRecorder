@@ -238,6 +238,14 @@ export const data: Array<ConfigEntry> = [
         default: 20,
     },
     {
+        id: "EnableDanmakuConnection",
+        name: "连接弹幕服务器以接收开播、下播和弹幕消息",
+        type: "bool",
+        configType: "globalOnly",
+        advancedConfig: true,
+        default: true,
+    },
+    {
         id: "DanmakuTransport",
         name: "使用的弹幕服务器传输协议",
         type: "DanmakuTransportMode",

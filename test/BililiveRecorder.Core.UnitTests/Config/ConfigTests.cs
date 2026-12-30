@@ -11,6 +11,18 @@ namespace BililiveRecorder.Core.UnitTests.Config
     public class ConfigTests
     {
         [Fact]
+        public void DanmakuConnectionIsEnabledByDefaultAndCanBeDisabled()
+        {
+            var config = new ConfigV3();
+            Assert.True(config.Global.EnableDanmakuConnection);
+            config.Global.EnableDanmakuConnection = false;
+
+            var saved = ConfigParser.LoadJson(ConfigParser.SaveJson(config)!)!;
+            Assert.False(saved.Global.EnableDanmakuConnection);
+            Assert.Equal(180u, saved.Global.TimingCheckInterval);
+        }
+
+        [Fact]
         public Task CanSerializeToJsonAsync()
         {
             var config = new ConfigV3()
